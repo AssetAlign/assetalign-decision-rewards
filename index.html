@@ -42,6 +42,10 @@ h2{font-size:clamp(32px,5vw,52px);max-width:22ch}
 .card{background:var(--white);border:2px solid var(--line);border-radius:18px;padding:24px 20px;display:flex;flex-direction:column;gap:14px;box-shadow:0 6px 18px rgba(13,31,51,.06)}
 .card svg{width:36px;height:36px;color:var(--copper)}
 .card h3{font-size:19px;line-height:1.25}
+.glabel{font-size:13px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--deep);margin:32px 0 -24px}
+.cards.c4{grid-template-columns:repeat(2,1fr)}
+@media(min-width:800px){.cards.c4{grid-template-columns:repeat(4,1fr)}}
+.card.should{background:#FFF7E8;border:2px dashed var(--copper)}
 .statement{margin-top:32px;background:var(--navy);color:var(--cream);border-radius:18px;padding:28px;font-size:clamp(18px,2.2vw,24px);line-height:1.4}
 .statement b{color:var(--gold)}
 
@@ -131,13 +135,20 @@ footer p{max-width:90ch}
 <section class="light">
   <div class="wrap">
     <p class="eyebrow" style="color:var(--deep)">The insight</p>
-    <h2 class="reveal">You’re already making these decisions</h2>
-    <div class="cards">
+    <h2 class="reveal">The decisions you make, and the ones you should</h2>
+    <p class="glabel">Already doing</p>
+    <div class="cards c4">
+      <div class="card reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg><h3>Mortgage</h3></div>
       <div class="card reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14l-1.5-6.5A2 2 0 0 0 15.6 9H8.4a2 2 0 0 0-1.9 1.5Z"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/></svg><h3>Car insurance</h3></div>
-      <div class="card reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg><h3>Home or renters insurance</h3></div>
+      <div class="card reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg><h3>Home insurance</h3></div>
       <div class="card reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6Z"/></svg><h3>Life insurance</h3></div>
-      <div class="card reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><h3>A financial plan</h3></div>
-      <div class="card reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.2A5 5 0 0 1 21 19"/></svg><h3>Beneficiaries and your will</h3></div>
+    </div>
+    <p class="glabel">Should be doing</p>
+    <div class="cards c4">
+      <div class="card should reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><h3>Disability insurance</h3></div>
+      <div class="card should reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><h3>Tax prep</h3></div>
+      <div class="card should reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><h3>Financial planning</h3></div>
+      <div class="card should reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.2A5 5 0 0 1 21 19"/></svg><h3>Estate planning</h3></div>
     </div>
     <p class="statement reveal">Today you make them alone and get nothing back. <b>Make them through AssetAlign and every one earns Align Credits.</b></p>
   </div>
