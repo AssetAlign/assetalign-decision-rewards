@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>AssetAlign: Get Rewarded for Your Decisions</title>
+<meta name="description" content="Get rewarded for the financial decisions you already make. Your rewards are invested so they grow.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0D1F33;--navy2:#162B45;--cream:#F8F5EF;--gold:#F5A623;--copper:#C9843A;--deep:#9A5B12;--ink:#14213D;--muted:#4A5568;--soft:#BFC9D6;--line:#E3DCCF;--white:#FFFFFF}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',Arial,sans-serif;color:var(--ink);background:var(--cream);line-height:1.45;-webkit-text-size-adjust:100%}
+h1,h2{font-family:'Playfair Display',Georgia,serif;font-weight:700;line-height:1.1}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+section{padding:88px 0}
+.dark{background:var(--navy);color:var(--cream)}
+.light{background:var(--cream)}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:3px;color:var(--gold);margin-bottom:16px;text-transform:uppercase}
+h1{font-size:clamp(40px,7vw,76px);max-width:16ch}
+h2{font-size:clamp(32px,5vw,52px);max-width:22ch}
+.lede{font-size:clamp(19px,2.4vw,26px);line-height:1.4;margin-top:24px;max-width:46ch}
+.dark .lede{color:var(--cream)}
+.body{font-size:clamp(17px,2vw,21px);color:var(--muted);margin-top:18px;max-width:52ch}
+.dark .body{color:var(--soft)}
+.tag{margin-top:32px;font-size:clamp(17px,2vw,22px);font-weight:700;color:var(--gold)}
+.logo{font-family:'DM Sans',Arial,sans-serif;font-weight:700;font-size:22px;letter-spacing:-.02em;color:var(--cream);margin-bottom:56px}
+.logo span{color:var(--copper)}
+
+/* venn */
+.venn-grid{display:grid;grid-template-columns:1fr;gap:40px;align-items:center}
+@media(min-width:900px){.venn-grid{grid-template-columns:1.1fr 1fr}}
+.venn svg{width:100%;max-width:560px;height:auto;display:block;margin:0 auto}
+.venn text{font-family:'DM Sans',Arial,sans-serif;fill:var(--cream)}
+.note-gold{color:var(--gold)!important}
+.src{font-size:13px;color:var(--soft);margin-top:28px;max-width:70ch}
+
+/* decision cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;margin-top:40px}
+.card{background:var(--white);border:2px solid var(--line);border-radius:18px;padding:24px 20px;display:flex;flex-direction:column;gap:14px;box-shadow:0 6px 18px rgba(13,31,51,.06)}
+.card svg{width:36px;height:36px;color:var(--copper)}
+.card h3{font-size:19px;line-height:1.25}
+.statement{margin-top:32px;background:var(--navy);color:var(--cream);border-radius:18px;padding:28px;font-size:clamp(18px,2.2vw,24px);line-height:1.4}
+.statement b{color:var(--gold)}
+
+/* steps */
+.steps{display:grid;grid-template-columns:1fr;gap:18px;margin-top:40px}
+@media(min-width:800px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step{background:var(--navy2);border-radius:20px;padding:30px 28px}
+.step .num{font-family:'Playfair Display',Georgia,serif;font-size:56px;font-weight:700;color:var(--gold);line-height:1}
+.step h3{font-size:26px;color:var(--cream);margin:12px 0 10px}
+.step p{font-size:17px;color:var(--soft)}
+.step.hero{background:var(--gold)}
+.step.hero .num,.step.hero h3{color:var(--navy)}
+.step.hero p{color:var(--ink)}
+
+/* numbers */
+.big-row{display:grid;grid-template-columns:1fr;gap:16px;margin-top:36px}
+.big{border-radius:20px;padding:28px;display:grid;grid-template-columns:1fr;gap:10px;align-items:center;background:var(--white);border:2px solid var(--line)}
+@media(min-width:760px){.big{grid-template-columns:auto 1fr;gap:36px}}
+.big .n{font-family:'Playfair Display',Georgia,serif;font-size:clamp(48px,8vw,80px);font-weight:700;color:var(--deep);line-height:1}
+.big p{font-size:clamp(17px,2.2vw,22px);line-height:1.4}
+.big.alt{background:var(--navy);border-color:var(--navy);color:var(--cream)}
+.big.alt .n{color:var(--gold)}
+.usefor{margin-top:36px}
+.usefor .q{font-size:20px;font-weight:700}
+.uses{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:14px}
+.use{background:var(--white);border:2px solid var(--line);border-radius:16px;padding:18px 20px;display:flex;align-items:center;gap:14px;font-weight:700;font-size:18px}
+.use svg{width:32px;height:32px;color:var(--deep);flex-shrink:0}
+.fine{font-size:13px;color:var(--muted);margin-top:24px;max-width:80ch}
+
+/* close */
+.pills{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.pill{border:2px solid var(--gold);background:var(--navy2);color:var(--cream);border-radius:999px;padding:12px 22px;font-weight:700;font-size:clamp(16px,2vw,20px)}
+footer{background:var(--navy);color:var(--soft);font-size:12px;padding:28px 0 40px;border-top:1px solid #22385A}
+footer p{max-width:90ch}
+
+/* motion */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+
+<section class="dark" style="padding-top:56px">
+  <div class="wrap">
+    <p class="logo">Asset<span>Align</span></p>
+    <p class="eyebrow reveal">A financial decision &amp; rewards platform</p>
+    <h1 class="reveal">Get rewarded for the financial decisions you already make.</h1>
+    <p class="lede reveal">AssetAlign is a financial decision and rewards platform, and your rewards are invested so they grow.</p>
+    <p class="tag reveal">Same decisions. Better outcomes. Rewards that grow.</p>
+  </div>
+</section>
+
+<section class="dark" style="background:#0A1828">
+  <div class="wrap venn-grid">
+    <div class="venn reveal">
+      <svg viewBox="0 0 760 760" role="img" aria-label="Six overlapping circles for mortgages, car insurance, home insurance, life insurance, investing and wealth management, all overlapping in the middle at You.">
+        <circle cx="380" cy="230" r="200" fill="#F5A623" fill-opacity=".3" stroke="#F5A623" stroke-width="3"/>
+        <circle cx="510" cy="305" r="200" fill="#4FB3BF" fill-opacity=".28" stroke="#4FB3BF" stroke-width="3"/>
+        <circle cx="510" cy="455" r="200" fill="#7FA7E0" fill-opacity=".28" stroke="#7FA7E0" stroke-width="3"/>
+        <circle cx="380" cy="530" r="200" fill="#D97A8A" fill-opacity=".28" stroke="#D97A8A" stroke-width="3"/>
+        <circle cx="250" cy="455" r="200" fill="#8BC48A" fill-opacity=".28" stroke="#8BC48A" stroke-width="3"/>
+        <circle cx="250" cy="305" r="200" fill="#C9843A" fill-opacity=".3" stroke="#C9843A" stroke-width="3"/>
+        <circle cx="380" cy="380" r="100" fill="#F8F5EF" stroke="#F5A623" stroke-width="6"/>
+        <g text-anchor="middle">
+          <text x="380" y="110" font-size="30" font-weight="700">Mortgages</text><text x="380" y="144" font-size="26">$2.1T a year</text>
+          <text x="605" y="235" font-size="30" font-weight="700">Car insurance</text><text x="605" y="269" font-size="26">$359B a year</text>
+          <text x="605" y="500" font-size="30" font-weight="700">Home insurance</text><text x="605" y="534" font-size="26">$170B a year</text>
+          <text x="380" y="630" font-size="30" font-weight="700">Life insurance</text><text x="380" y="664" font-size="26">$200B+ a year</text>
+          <text x="155" y="500" font-size="30" font-weight="700">Investing</text><text x="155" y="534" font-size="26">$49.1T saved</text>
+          <text x="155" y="235" font-size="30" font-weight="700">Wealth mgmt</text><text x="155" y="269" font-size="26">$36.6T managed</text>
+          <text x="380" y="400" font-size="58" font-weight="700" style="font-family:'Playfair Display',Georgia,serif;fill:#0D1F33">You</text>
+        </g>
+      </svg>
+    </div>
+    <div>
+      <p class="eyebrow reveal">The big picture</p>
+      <h2 class="reveal">Every one of these runs through you</h2>
+      <p class="body reveal">These industries earn from your decisions for your whole life. With AssetAlign, you finally share in the lifetime value you create, and it grows with the market.</p>
+      <p class="body note-gold reveal">We’re not one of these circles. We use the size of our member base to bring vetted partners and advisors to you.</p>
+      <p class="src">US figures. Sources: MBA (2025 mortgage originations); S&amp;P Global (2024 auto, home and life premiums); ICI (retirement assets, end of 2025); Cerulli (retail client assets, 2025).</p>
+    </div>
+  </div>
+</section>
+
+<section class="light">
+  <div class="wrap">
+    <p class="eyebrow" style="color:var(--deep)">The insight</p>
+    <h2 class="reveal">You’re already making these decisions</h2>
+    <div class="cards">
+      <div class="card reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14l-1.5-6.5A2 2 0 0 0 15.6 9H8.4a2 2 0 0 0-1.9 1.5Z"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/></svg><h3>Car insurance</h3></div>
+      <div class="card reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg><h3>Home or renters insurance</h3></div>
+      <div class="card reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6Z"/></svg><h3>Life insurance</h3></div>
+      <div class="card reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><h3>A financial plan</h3></div>
+      <div class="card reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.2A5 5 0 0 1 21 19"/></svg><h3>Beneficiaries and your will</h3></div>
+    </div>
+    <p class="statement reveal">Today you make them alone and get nothing back. <b>Make them through AssetAlign and every one earns Align Credits.</b></p>
+  </div>
+</section>
+
+<section class="dark">
+  <div class="wrap">
+    <p class="eyebrow">How it works</p>
+    <h2 class="reveal">Decide. Earn. Grow.</h2>
+    <p class="body reveal">We’re not the insurer, the lender or the advisor. We use the size of our member base to bring together vetted partners and advisors, then reward you for choosing well.</p>
+    <div class="steps">
+      <div class="step reveal"><p class="num">1</p><h3>Decide</h3><p>Requote your car insurance, check your benefits, meet an advisor. The choices you’d make anyway.</p></div>
+      <div class="step reveal"><p class="num">2</p><h3>Earn</h3><p>Each decision earns Align Credits. The more you engage, the more you earn.</p></div>
+      <div class="step hero reveal"><p class="num">3</p><h3>Grow</h3><p>Your credits are invested in the market, so they compound over time.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="light">
+  <div class="wrap">
+    <h2 class="reveal">What the same decisions add up to</h2>
+    <div class="big-row">
+      <div class="big reveal"><p class="n">$78,600</p><p>A new graduate could earn <b>$78,600 in Align Credits over 40 years</b>, just by making the decisions they’d make anyway.</p></div>
+      <div class="big alt reveal"><p class="n">$142,400</p><p>Someone with $1 million invested could earn <b>$142,400 in Align Credits over 25 years</b>.</p></div>
+    </div>
+    <div class="usefor reveal">
+      <p class="q">What could you use them for?</p>
+      <div class="uses">
+        <div class="use"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg>Paying down your mortgage</div>
+        <div class="use"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6Z"/></svg>Insurance</div>
+        <div class="use"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="14" r="4"/><path d="m11 11 9-9M17 5l2 2M15 7l2 2"/></svg>A down payment</div>
+      </div>
+    </div>
+    <p class="fine">Illustrative projections, not guaranteed. Credits invested at 8% a year; savings and accounts grow 7% a year; activity credits of 50 to 125 a year. New graduate assumes a $68,500 Boston starting salary (DegreeCalc estimate) and saving 10%.</p>
+  </div>
+</section>
+
+<section class="dark">
+  <div class="wrap">
+    <p class="eyebrow">For you</p>
+    <h2 class="reveal">AssetAlign is now available to you through your company</h2>
+    <div class="pills reveal">
+      <span class="pill">No cost to you</span><span class="pill">Same decisions</span><span class="pill">Rewards that grow</span>
+    </div>
+    <p class="lede reveal">Make the choices you’d make anyway. Make them here, and they pay you back for decades.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>AssetAlign is a voluntary program made available by your employer and administered by AssetAlign. ABTW Corporation, doing business as AssetAlign, is registered as an investment adviser with the Commonwealth of Massachusetts. Projections are hypothetical and for illustration only; actual results will vary.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
+  var io=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}})},{threshold:.12});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>
